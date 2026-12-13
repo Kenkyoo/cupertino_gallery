@@ -1,5 +1,5 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
-
+import 'catppuccin.dart';
 import 'code_view.dart';
 import 'widget_registry.dart';
 
@@ -104,18 +104,22 @@ class _WidgetsPageState extends State<WidgetsPage> {
     if (entries.isEmpty) {
       return const SliverToBoxAdapter(child: SizedBox.shrink());
     }
+    final palette = CatppuccinPalette.of(context);
+    final accent = CupertinoTheme.of(context).primaryColor;
+
     return SliverToBoxAdapter(
       child: CupertinoListSection.insetGrouped(
+        backgroundColor: palette.base,
         header: Text(category.label),
         children: <Widget>[
           for (final entry in entries)
             CupertinoListTile(
-              leading: Icon(entry.icon),
+              backgroundColor: isWide && entry == selected
+                  ? palette.highlight
+                  : palette.card,
+              leading: Icon(entry.icon, color: accent),
               title: Text(entry.title),
               trailing: const CupertinoListTileChevron(),
-              backgroundColor: isWide && entry == selected
-                  ? CupertinoColors.systemFill.resolveFrom(context)
-                  : null,
               onTap: () {
                 if (isWide) {
                   setState(() => _selected = entry);

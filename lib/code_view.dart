@@ -1,6 +1,6 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter/services.dart';
-
+import 'catppuccin.dart';
 import 'widget_registry.dart';
 
 /// Muestra la demo y un botón flotante "Code" encima.
@@ -134,13 +134,15 @@ class _CodeSheetState extends State<CodeSheet> {
       return const Center(child: CupertinoActivityIndicator());
     }
 
+    final palette = CatppuccinPalette.of(context);
+
     return SingleChildScrollView(
       controller: widget.scrollController,
       padding: const EdgeInsets.all(16),
       child: Container(
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
-          color: CupertinoColors.secondarySystemBackground.resolveFrom(context),
+          color: palette.crust,
           borderRadius: BorderRadius.circular(12),
         ),
         child: SingleChildScrollView(
@@ -156,7 +158,7 @@ class _CodeSheetState extends State<CodeSheet> {
               ],
               fontSize: 12.5,
               height: 1.4,
-              color: CupertinoColors.label.resolveFrom(context),
+              color: palette.text,
             ),
           ),
         ),

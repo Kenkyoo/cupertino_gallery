@@ -1,6 +1,7 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 
 import 'accent_colors.dart';
+import 'catppuccin.dart';
 
 class SettingsPage extends StatefulWidget {
   const SettingsPage({
@@ -49,6 +50,7 @@ class _SettingsPageState extends State<SettingsPage> {
   @override
   Widget build(BuildContext context) {
     final brightness = CupertinoTheme.brightnessOf(context);
+    final palette = CatppuccinPalette.of(context);
 
     return CupertinoPageScaffold(
       navigationBar: const CupertinoNavigationBar(middle: Text('Settings')),
@@ -58,9 +60,11 @@ class _SettingsPageState extends State<SettingsPage> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               CupertinoListSection(
+                backgroundColor: palette.base,
                 header: const Text('Appearance'),
                 children: [
                   CupertinoListTile(
+                    backgroundColor: palette.card,
                     title: const Text('Dark Mode'),
                     trailing: CupertinoSwitch(
                       value: isDarkMode,
@@ -71,62 +75,78 @@ class _SettingsPageState extends State<SettingsPage> {
                     ),
                   ),
                   CupertinoListTile(
+                    backgroundColor: palette.card,
                     title: const Text('Accent Color'),
                     additionalInfo: Text(accentOptions[widget.accentIndex].name),
                   ),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 20,
-                      vertical: 12,
-                    ),
-                    child: Wrap(
-                      spacing: 12,
-                      runSpacing: 12,
-                      children: [
-                        for (var i = 0; i < accentOptions.length; i++)
-                          _AccentSwatch(
-                            label: accentOptions[i].name,
-                            color: accentOptions[i].resolve(brightness),
-                            selected: i == widget.accentIndex,
-                            onTap: () => widget.onAccentChange(i),
-                          ),
-                      ],
+                  ColoredBox(
+                    color: palette.card,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 20,
+                        vertical: 12,
+                      ),
+                      child: Wrap(
+                        spacing: 12,
+                        runSpacing: 12,
+                        children: [
+                          for (var i = 0; i < accentOptions.length; i++)
+                            _AccentSwatch(
+                              label: accentOptions[i].name,
+                              color: accentOptions[i].resolve(brightness),
+                              selected: i == widget.accentIndex,
+                              onTap: () => widget.onAccentChange(i),
+                            ),
+                        ],
+                      ),
                     ),
                   ),
                   CupertinoListTile(
+                    backgroundColor: palette.card,
                     title: const Text('Text Size'),
                     trailing: Text('${(_textSize * 100).toStringAsFixed(0)}%'),
                   ),
-                  CupertinoSlider(
-                    value: _textSize,
-                    min: 0.5,
-                    max: 1.5,
-                    onChanged: (value) {
-                      setState(() => _textSize = value);
-                      widget.onTextSizeChange(value);
-                    },
+                  ColoredBox(
+                    color: palette.card,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      child: CupertinoSlider(
+                        value: _textSize,
+                        min: 0.5,
+                        max: 1.5,
+                        onChanged: (value) {
+                          setState(() => _textSize = value);
+                          widget.onTextSizeChange(value);
+                        },
+                      ),
+                    ),
                   ),
                 ],
               ),
               CupertinoListSection(
+                backgroundColor: palette.base,
                 header: const Text('General'),
                 children: [
                   CupertinoListTile(
+                    backgroundColor: palette.card,
                     title: const Text('About'),
                     trailing: const Icon(CupertinoIcons.forward),
                     onTap: () {},
                   ),
                   CupertinoListTile(
+                    backgroundColor: palette.card,
                     title: const Text('Privacy'),
                     trailing: const Icon(CupertinoIcons.forward),
                     onTap: () {},
                   ),
                   CupertinoListTile(
+                    backgroundColor: palette.card,
                     title: const Text('Help'),
                     trailing: const Icon(CupertinoIcons.forward),
                     onTap: () {},
                   ),
                   CupertinoListTile(
+                    backgroundColor: palette.card,
                     title: const Text('Reset Settings'),
                     trailing: const Icon(CupertinoIcons.forward),
                     onTap: () {
@@ -205,7 +225,7 @@ class _AccentSwatch extends StatelessWidget {
             shape: BoxShape.circle,
             border: Border.all(
               color: selected
-                  ? CupertinoColors.label.resolveFrom(context)
+                  ? CatppuccinPalette.of(context).text
                   : const Color(0x00000000),
               width: 3,
             ),

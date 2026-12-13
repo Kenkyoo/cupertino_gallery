@@ -1,6 +1,6 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
+import 'catppuccin.dart';
 import 'accent_colors.dart';
 import 'gallery_home.dart';
 
@@ -69,14 +69,18 @@ class _CupertinoGalleryAppState extends State<CupertinoGalleryApp> {
   Widget build(BuildContext context) {
     final brightness = _isDarkMode ? Brightness.dark : Brightness.light;
     final accent = accentOptions[_accentIndex].resolve(brightness);
+    final palette = CatppuccinPalette.forBrightness(brightness);
 
     final baseTheme = CupertinoThemeData(
       brightness: brightness,
       primaryColor: accent,
+      scaffoldBackgroundColor: palette.base,
+      barBackgroundColor: palette.mantle,
     );
     final textTheme = baseTheme.textTheme.copyWith(
       textStyle: baseTheme.textTheme.textStyle.copyWith(
         fontSize: 14 * _textSize,
+        color: palette.text,
       ),
       actionTextStyle: baseTheme.textTheme.actionTextStyle.copyWith(
         fontSize: 14 * _textSize,
@@ -86,17 +90,19 @@ class _CupertinoGalleryAppState extends State<CupertinoGalleryApp> {
       ),
       navTitleTextStyle: baseTheme.textTheme.navTitleTextStyle.copyWith(
         fontSize: 17 * _textSize,
+        color: palette.text,
       ),
       navLargeTitleTextStyle: baseTheme.textTheme.navLargeTitleTextStyle
-          .copyWith(fontSize: 34 * _textSize),
+          .copyWith(fontSize: 34 * _textSize, color: palette.text),
       navActionTextStyle: baseTheme.textTheme.navActionTextStyle.copyWith(
         fontSize: 17 * _textSize,
       ),
       pickerTextStyle: baseTheme.textTheme.pickerTextStyle.copyWith(
         fontSize: 21 * _textSize,
+        color: palette.text,
       ),
       dateTimePickerTextStyle: baseTheme.textTheme.dateTimePickerTextStyle
-          .copyWith(fontSize: 21 * _textSize),
+          .copyWith(fontSize: 21 * _textSize, color: palette.text),
     );
 
     return CupertinoApp(
