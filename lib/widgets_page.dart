@@ -1,5 +1,5 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
-
+import 'code_view.dart';
 import 'widget_registry.dart';
 
 class WidgetsPage extends StatefulWidget {
@@ -76,7 +76,9 @@ class _WidgetsPageState extends State<WidgetsPage> {
               trailing: const CupertinoListTileChevron(),
               onTap: () {
                 Navigator.of(context).push(
-                  CupertinoPageRoute<void>(builder: entry.builder),
+                  CupertinoPageRoute<void>(
+                    builder: (_) => DemoFrame(entry: entry),
+                  ),
                 );
               },
             ),

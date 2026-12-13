@@ -45,6 +45,9 @@ class WidgetEntry {
   final IconData icon;
   final WidgetCategory category;
   final WidgetBuilder builder;
+
+  String get sourcePath =>
+    'lib/widgets/${title.toLowerCase().replaceAll(' ', '_')}_page.dart';
 }
 
 final List<WidgetEntry> widgetRegistry = <WidgetEntry>[
