@@ -1,4 +1,5 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
+
 import 'code_view.dart';
 import 'widget_registry.dart';
 
@@ -10,7 +11,11 @@ class WidgetsPage extends StatefulWidget {
 }
 
 class _WidgetsPageState extends State<WidgetsPage> {
+  static const double _wideBreakpoint = 800;
+  static const double _listWidth = 340;
+
   String _query = '';
+  WidgetEntry? _selected;
 
   List<WidgetEntry> get _filtered {
     final q = _query.trim().toLowerCase();
@@ -22,6 +27,36 @@ class _WidgetsPageState extends State<WidgetsPage> {
 
   @override
   Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final isWide = constraints.maxWidth >= _wideBreakpoint;
+        final selected = _selected ?? widgetRegistry.first;
+        final list = _buildList(context, isWide: isWide, selected: selected);
+
+        if (!isWide) return list;
+
+        return Row(
+          children: <Widget>[
+            SizedBox(width: _listWidth, child: list),
+            Container(
+              width: 1,
+              color: CupertinoColors.separator.resolveFrom(context),
+            ),
+            Expanded(
+              // La key reinicia el estado de la demo al cambiar de widget.
+              child: DemoFrame(key: ValueKey(selected.title), entry: selected),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  Widget _buildList(
+    BuildContext context, {
+    required bool isWide,
+    required WidgetEntry selected,
+  }) {
     final entries = _filtered;
 
     return CupertinoPageScaffold(
@@ -50,6 +85,8 @@ class _WidgetsPageState extends State<WidgetsPage> {
                 context,
                 category,
                 entries.where((e) => e.category == category).toList(),
+                isWide: isWide,
+                selected: selected,
               ),
           const SliverPadding(padding: EdgeInsets.only(bottom: 24)),
         ],
@@ -60,8 +97,10 @@ class _WidgetsPageState extends State<WidgetsPage> {
   Widget _buildSection(
     BuildContext context,
     WidgetCategory category,
-    List<WidgetEntry> entries,
-  ) {
+    List<WidgetEntry> entries, {
+    required bool isWide,
+    required WidgetEntry selected,
+  }) {
     if (entries.isEmpty) {
       return const SliverToBoxAdapter(child: SizedBox.shrink());
     }
@@ -74,12 +113,19 @@ class _WidgetsPageState extends State<WidgetsPage> {
               leading: Icon(entry.icon),
               title: Text(entry.title),
               trailing: const CupertinoListTileChevron(),
+              backgroundColor: isWide && entry == selected
+                  ? CupertinoColors.systemFill.resolveFrom(context)
+                  : null,
               onTap: () {
-                Navigator.of(context).push(
-                  CupertinoPageRoute<void>(
-                    builder: (_) => DemoFrame(entry: entry),
-                  ),
-                );
+                if (isWide) {
+                  setState(() => _selected = entry);
+                } else {
+                  Navigator.of(context).push(
+                    CupertinoPageRoute<void>(
+                      builder: (_) => DemoFrame(entry: entry),
+                    ),
+                  );
+                }
               },
             ),
         ],
