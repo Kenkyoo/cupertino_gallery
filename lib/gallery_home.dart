@@ -10,12 +10,16 @@ class GalleryHome extends StatelessWidget {
     required this.isDarkMode,
     required this.onTextSizeChange,
     required this.textSize,
+    required this.onAccentChange,
+    required this.accentIndex,
   });
 
   final ValueChanged<bool> onThemeChange;
   final bool isDarkMode;
   final ValueChanged<double> onTextSizeChange;
   final double textSize;
+  final ValueChanged<int> onAccentChange;
+  final int accentIndex;
 
   @override
   Widget build(BuildContext context) {
@@ -42,6 +46,8 @@ class GalleryHome extends StatelessWidget {
                 isDarkMode: isDarkMode,
                 onTextSizeChange: onTextSizeChange,
                 textSize: textSize,
+                onAccentChange: onAccentChange,
+                accentIndex: accentIndex,
               ),
               _ => const Center(child: Text('Widgets')),
             };
